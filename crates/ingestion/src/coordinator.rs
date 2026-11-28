@@ -2,9 +2,8 @@
 
 use chrono::Utc;
 use domain::{
-    DataQualityIncident, FieldDifference, NormalizedCrimeRecord, ObservatoryError,
-    ObservedRecordVersion, Result, RevisionEvent, RunStatus, SnapshotManifest, SourceCrimeRecord,
-    SyncRun, SyncRunType,
+    DataQualityIncident, ObservedRecordVersion, Result, RunStatus, SnapshotManifest,
+    SourceCrimeRecord, SyncRun, SyncRunType,
 };
 use metadata_store::MetadataStore;
 use normalization::normalize_record;

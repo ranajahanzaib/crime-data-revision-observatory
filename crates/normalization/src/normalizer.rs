@@ -40,7 +40,7 @@ pub fn normalize_record(raw: &SourceCrimeRecord) -> Result<NormalizedCrimeRecord
         .description
         .as_deref()
         .map(clean_string)
-        .unwrap_or_else(|| "".to_string());
+        .unwrap_or_default();
     let location_description = raw
         .location_description
         .as_deref()

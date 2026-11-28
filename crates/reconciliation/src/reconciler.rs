@@ -9,7 +9,7 @@ use metadata_store::MetadataStore;
 use normalization::{compute_payload_hash, normalize_record};
 use parquet_storage::ParquetStorage;
 use revision_engine::RevisionEngine;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use uuid::Uuid;
 
 pub struct ReconciliationCoordinator {

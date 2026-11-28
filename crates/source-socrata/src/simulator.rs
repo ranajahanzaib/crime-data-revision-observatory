@@ -150,7 +150,7 @@ impl SyntheticSimulator {
         }
 
         // 2. State reversal on record 0: change primary_type back to original baseline
-        if let (Some(cur_rec), Some(orig_rec)) = (current.get_mut(0), original_baseline.get(0)) {
+        if let (Some(cur_rec), Some(orig_rec)) = (current.get_mut(0), original_baseline.first()) {
             cur_rec.primary_type = orig_rec.primary_type.clone();
             cur_rec.iucr = orig_rec.iucr.clone();
             cur_rec.description = orig_rec.description.clone();

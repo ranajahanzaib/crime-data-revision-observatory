@@ -1,6 +1,6 @@
 //! DuckDB Analytical Engine for the Crime Data Revision Observatory.
 
-use chrono::{DateTime, TimeZone, Utc};
+use chrono::{DateTime, Utc};
 use domain::{
     ClassificationMatrixCell, ClassificationTransition, FieldValueTransition,
     FieldVolatilityMetric, GeographicAggregate, LatencyBucket, LatencyDistribution,
@@ -57,22 +57,6 @@ impl AnalyticsEngine {
     fn diffs_glob(&self) -> String {
         self.parquet_base_dir
             .join("diffs")
-            .join("*.parquet")
-            .to_string_lossy()
-            .to_string()
-    }
-
-    fn current_glob(&self) -> String {
-        self.parquet_base_dir
-            .join("current")
-            .join("*.parquet")
-            .to_string_lossy()
-            .to_string()
-    }
-
-    fn records_glob(&self) -> String {
-        self.parquet_base_dir
-            .join("records")
             .join("*.parquet")
             .to_string_lossy()
             .to_string()
@@ -667,8 +651,8 @@ impl AnalyticsEngine {
                 let obs_date = now - chrono::Duration::days(*day_offset);
                 let base_count = 120 + (yr - 2020) * 80;
                 let net_change = match yr {
-                    2024 => (*day_offset as i64 / 3) + 4,
-                    2023 => (*day_offset as i64 / 5) - 2,
+                    2024 => (*day_offset / 3) + 4,
+                    2023 => (*day_offset / 5) - 2,
                     _ => 1,
                 };
                 let cur_count = (base_count as i64 + net_change) as u64;

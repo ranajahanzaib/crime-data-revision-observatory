@@ -5,7 +5,6 @@ use ingestion::IngestionCoordinator;
 use metadata_store::MetadataStore;
 use parquet_storage::ParquetStorage;
 use reconciliation::ReconciliationCoordinator;
-use source_socrata::SyntheticSimulator;
 use std::sync::Arc;
 
 #[derive(Clone)]

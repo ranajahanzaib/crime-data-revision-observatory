@@ -1,19 +1,17 @@
 //! Durable background scheduler service.
 
-use chrono::Utc;
-use domain::Result;
 use ingestion::IngestionCoordinator;
 use metadata_store::MetadataStore;
 use reconciliation::ReconciliationCoordinator;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::watch;
-use tracing::{error, info, warn};
+use tracing::info;
 
 pub struct SchedulerService {
-    ingestion: Arc<IngestionCoordinator>,
-    reconciliation: Arc<ReconciliationCoordinator>,
-    metadata_store: MetadataStore,
+    _ingestion: Arc<IngestionCoordinator>,
+    _reconciliation: Arc<ReconciliationCoordinator>,
+    _metadata_store: MetadataStore,
     sync_interval: Duration,
     reconcile_interval: Duration,
 }
@@ -25,9 +23,9 @@ impl SchedulerService {
         metadata_store: MetadataStore,
     ) -> Self {
         Self {
-            ingestion,
-            reconciliation,
-            metadata_store,
+            _ingestion: ingestion,
+            _reconciliation: reconciliation,
+            _metadata_store: metadata_store,
             sync_interval: Duration::from_secs(6 * 3600), // 6 hours
             reconcile_interval: Duration::from_secs(24 * 3600), // 24 hours
         }

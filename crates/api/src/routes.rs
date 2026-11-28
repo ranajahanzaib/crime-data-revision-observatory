@@ -7,14 +7,8 @@ use axum::{
     Json,
 };
 use chrono::Utc;
-use domain::{
-    ClassificationMatrixCell, ClassificationTransition, FieldValueTransition,
-    FieldVolatilityMetric, GeographicAggregate, LatencyDistribution, OverviewKpi,
-    ReconciliationRun, ReconciliationScope, RevisionBatchCandidate, RevisionEvent,
-    RevisionTimeSeriesPoint, SnapshotComparisonSummary, SnapshotManifest,
-    StatisticalImpactCohortCell, SyncRun,
-};
-use serde::{Deserialize, Serialize};
+use domain::ReconciliationScope;
+use serde::Deserialize;
 use uuid::Uuid;
 
 use crate::state::AppState;
@@ -251,10 +245,7 @@ pub async fn get_record_versions(
     )
 }
 
-pub async fn get_record_diff(
-    State(state): State<AppState>,
-    Path(record_id): Path<String>,
-) -> impl IntoResponse {
+pub async fn get_record_diff(Path(record_id): Path<String>) -> impl IntoResponse {
     (
         StatusCode::OK,
         Json(serde_json::json!({ "record_id": record_id, "differences": [] })),
@@ -351,7 +342,7 @@ pub async fn get_latency_distribution(State(state): State<AppState>) -> impl Int
     }
 }
 
-pub async fn get_latency_cohorts(State(state): State<AppState>) -> impl IntoResponse {
+pub async fn get_latency_cohorts() -> impl IntoResponse {
     let cohorts = serde_json::json!({
         "cohorts": [
             { "incident_year": 2024, "same_month": 42.0, "within_3m": 35.0, "within_1y": 18.0, "over_1y": 5.0 },

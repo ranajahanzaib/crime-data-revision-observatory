@@ -6,15 +6,16 @@ use domain::{
     RunStatus, SnapshotManifest, SyncRun, SyncRunType,
 };
 use rusqlite::{params, Connection};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::sync::{Arc, Mutex};
 use uuid::Uuid;
 
 #[derive(Clone)]
 pub struct MetadataStore {
-    db_path: PathBuf,
     conn: Arc<Mutex<Connection>>,
 }
+
+pub type Checkpoint = (Option<DateTime<Utc>>, Option<String>);
 
 impl MetadataStore {
     pub fn open(db_path: impl AsRef<Path>) -> Result<Self> {
@@ -36,7 +37,6 @@ impl MetadataStore {
         .map_err(|e| ObservatoryError::DatabaseError(e.to_string()))?;
 
         let store = Self {
-            db_path,
             conn: Arc::new(Mutex::new(conn)),
         };
 
@@ -48,7 +48,6 @@ impl MetadataStore {
         let conn = Connection::open_in_memory()
             .map_err(|e| ObservatoryError::DatabaseError(e.to_string()))?;
         let store = Self {
-            db_path: PathBuf::from(":memory:"),
             conn: Arc::new(Mutex::new(conn)),
         };
         store.init_schema()?;
@@ -152,10 +151,7 @@ impl MetadataStore {
         Ok(())
     }
 
-    pub fn get_checkpoint(
-        &self,
-        dataset_id: &str,
-    ) -> Result<Option<(Option<DateTime<Utc>>, Option<String>)>> {
+    pub fn get_checkpoint(&self, dataset_id: &str) -> Result<Option<Checkpoint>> {
         let conn = self.conn.lock().unwrap();
         let mut stmt = conn
             .prepare(

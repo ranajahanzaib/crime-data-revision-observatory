@@ -23,7 +23,6 @@ pub fn compute_field_differences(
             "string",
             Some(&before.primary_type),
             Some(&after.primary_type),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Classification);
@@ -36,7 +35,6 @@ pub fn compute_field_differences(
             "string",
             Some(&before.iucr),
             Some(&after.iucr),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Classification);
@@ -49,7 +47,6 @@ pub fn compute_field_differences(
             "string",
             Some(&before.description),
             Some(&after.description),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Classification);
@@ -124,7 +121,6 @@ pub fn compute_field_differences(
             "string",
             Some(&before.block),
             Some(&after.block),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Geographic);
@@ -174,7 +170,6 @@ pub fn compute_field_differences(
             "boolean",
             Some(&before.arrest.to_string()),
             Some(&after.arrest.to_string()),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Status);
@@ -187,7 +182,6 @@ pub fn compute_field_differences(
             "boolean",
             Some(&before.domestic.to_string()),
             Some(&after.domestic.to_string()),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Status);
@@ -202,7 +196,6 @@ pub fn compute_field_differences(
             "timestamp",
             Some(&before.incident_date.to_rfc3339()),
             Some(&after.incident_date.to_rfc3339()),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Temporal);
@@ -215,7 +208,6 @@ pub fn compute_field_differences(
             "integer",
             Some(&before.incident_year.to_string()),
             Some(&after.incident_year.to_string()),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Temporal);
@@ -230,7 +222,6 @@ pub fn compute_field_differences(
             "timestamp",
             Some(&before.source_updated_at.to_rfc3339()),
             Some(&after.source_updated_at.to_rfc3339()),
-            ChangeType::Modified,
             observed_at,
         ));
         categories.insert(RevisionCategory::Metadata);
@@ -262,7 +253,6 @@ fn create_diff(
     field_type: &str,
     old_value: Option<&str>,
     new_value: Option<&str>,
-    change_type: ChangeType,
     observed_at: DateTime<Utc>,
 ) -> FieldDifference {
     FieldDifference {
@@ -272,7 +262,7 @@ fn create_diff(
         field_type: field_type.to_string(),
         old_value: old_value.map(|s| s.to_string()),
         new_value: new_value.map(|s| s.to_string()),
-        change_type,
+        change_type: ChangeType::Modified,
         observed_at,
     }
 }

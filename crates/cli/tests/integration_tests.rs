@@ -1,13 +1,11 @@
 //! End-to-end integration tests for the Crime Data Revision Observatory.
 
-use chrono::Utc;
-use domain::{ReconciliationScope, SourceCrimeRecord};
+use domain::ReconciliationScope;
 use ingestion::IngestionCoordinator;
 use metadata_store::MetadataStore;
 use parquet_storage::ParquetStorage;
 use reconciliation::ReconciliationCoordinator;
 use source_socrata::SyntheticSimulator;
-use std::sync::Arc;
 use tempfile::tempdir;
 
 #[test]
