@@ -2,32 +2,70 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["main"]
   pull_request:
-    branches: [main]
+    branches: ["main"]
 
 jobs:
-  build:
+  rust-check:
+    name: Rust Check & Tests
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Rust Cache
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake clang libssl-dev pkg-config
+
+      - name: Check Formatting
+        run: cargo fmt --all -- --check
+
+      - name: Workspace Check
+        run: cargo check --workspace
+
+      - name: Clippy Linter
+        run: cargo clippy --workspace -- -D warnings
+
+      - name: Unit & Integration Tests
+        run: cargo test --workspace
+
+  frontend-check:
+    name: Frontend Lint & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
-      # Uncomment and adjust the steps below to match your project's setup
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v3
+        with:
+          version: 12.3.4
 
-      # - name: Install dependencies
-      #   run: npm ci
+      - name: Install Dependencies
+        working-directory: apps/web
+        run: pnpm install --frozen-lockfile
 
-      # - name: Lint
-      #   run: npm run lint
+      - name: Lint Next.js
+        working-directory: apps/web
+        run: pnpm run lint
 
-      # - name: Run tests
-      #   run: npm test
+      - name: Run Vitest Unit Tests
+        working-directory: apps/web
+        run: pnpm run test
 
-      # - name: Build
-      #   run: npm run build
+      - name: Build Web Application
+        working-directory: apps/web
+        run: pnpm run build
