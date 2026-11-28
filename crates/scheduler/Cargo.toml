@@ -1,0 +1,15 @@
+[package]
+name = "scheduler"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+domain = { workspace = true }
+ingestion = { workspace = true }
+reconciliation = { workspace = true }
+analytics = { workspace = true }
+metadata-store = { workspace = true }
+tokio = { workspace = true }
+chrono = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
