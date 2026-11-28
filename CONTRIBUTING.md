@@ -1,46 +1,85 @@
-## Contributing
+# Contributing to Crime Data Revision Observatory
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Thank you for your interest in contributing to the **Crime Data Revision Observatory**! This project is an open-source data intelligence and transparency initiative observing how public safety records evolve over time.
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+---
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+## Code of Conduct
 
+All contributors and participants are expected to adhere to our [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+---
+
+## Development Setup
+
+### Prerequisites
+
+- **Rust**: 1.85+ (`rustup default stable`)
+- **Node.js**: 22+ (`node --version`)
+- **pnpm**: 12+ (`corepack enable && corepack prepare pnpm@12.3.4 --activate`)
+- **Docker** & **Docker Compose** (optional, for containerized local testing)
+
+### Quick Start
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/ranajahanzaib/crime-data-revision-observatory.git
+cd crime-data-revision-observatory
+
+# 2. Setup Rust dependencies and Web packages
+make setup
+
+# 3. Seed demonstration data
+make demo
+
+# 4. Start local development environment
+make dev
+```
+
+The REST API will start on `http://localhost:8080`, and the Next.js web interface will be available at `http://localhost:3000`.
+
+---
+
+## Running Tests & Quality Checks
+
+Before submitting a pull request, verify that all tests, linters, and builds pass:
+
+```bash
+# Run all Rust unit and integration tests
+make test
+
+# Run Rust Clippy and Frontend ESLint
+make lint
+
+# Check code formatting
+make format
+
+# Run performance benchmarks
+make benchmark
+
+# Validate production release builds
+make build
+```
+
+---
+
+## Submitting Pull Requests
+
+1. **Fork the repository** on GitHub.
+2. **Create a feature branch** from `main`:
    ```bash
-   git clone <repo_url>
-   cd repo_dir
+   git checkout -b feature/my-enhancement
    ```
+3. **Commit your changes** with descriptive, imperative commit messages.
+4. **Push to your fork** and open a Pull Request against `main`.
+5. Clearly describe the problem your PR solves, relevant test coverage, and any methodology implications.
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+---
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Methodological Invariants
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+Contributions affecting domain logic, normalization, or revision detection must respect the core project invariants:
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
-
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
-
-6. **Push Changes**: Push your changes to your fork:
-
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+- Distinguish the **seven temporal dimensions** (`occurred_at`, `source_updated_at`, `ingested_at`, `first_observed_at`, `last_observed_at`, `detected_at`, `confirmed_at`).
+- Keep `payload_hash` free of metadata touches so substantive diffs reflect true business modifications.
+- Maintain single-machine efficiency and preserve zero distributed processing dependencies.
