@@ -28,9 +28,6 @@ jobs:
       - name: Check Formatting
         run: cargo fmt --all -- --check
 
-      - name: Workspace Check
-        run: cargo check --workspace
-
       - name: Clippy Linter
         run: cargo clippy --workspace -- -D warnings
 
