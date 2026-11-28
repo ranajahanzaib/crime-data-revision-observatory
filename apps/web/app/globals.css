@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obs-bg: #0f1018;
+  --color-obs-sidebar: #11131d;
+  --color-obs-surface: #151824;
+  --color-obs-surface-elevated: #191d2a;
+  --color-obs-surface-hover: #202438;
+  --color-obs-border: #292d40;
+  --color-obs-border-subtle: #222637;
+
+  --color-obs-text: #f1f2f7;
+  --color-obs-text-secondary: #a1a6ba;
+  --color-obs-text-muted: #747b93;
+
+  --color-obs-accent: #8b5cf6;
+  --color-obs-accent-hover: #a78bfa;
+
+  --color-obs-baseline: #81879b;
+  --color-obs-added: #2dd4bf;
+  --color-obs-modified: #fbbf24;
+  --color-obs-classification: #a78bfa;
+  --color-obs-missing: #f87171;
+  --color-obs-reappeared: #60a5fa;
+  --color-obs-metadata: #94a3b8;
+}
+
+:root {
+  --background: #0f1018;
+  --foreground: #f1f2f7;
+}
+
+body {
+  background-color: #0f1018;
+  color: #f1f2f7;
+  font-family:
+    var(--font-geist-sans),
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #11131d;
+}
+::-webkit-scrollbar-thumb {
+  background: #292d40;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4259;
+}
